@@ -1,0 +1,24 @@
+# IDE & editor
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+/target/
+/out/
+/build/
+
+# Logs
+*.log
+
+# Java
+.classpath
+.project
+.settings/
+
