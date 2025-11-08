@@ -12,9 +12,9 @@ Commands (Windows CMD)
 
 mvnw.cmd clean test
 mvnw.cmd package
-java -jar target\perds-1.0.0-shaded.jar
+java -jar target\perds-0.1.0.jar
 
-The runnable JAR ends up at: target/perds-1.0.0-shaded.jar (fat JAR with depenencies).
+The runnable JAR ends up at: target/perds-0.1.0.jar.
 
 Switching Java release
 
@@ -25,17 +25,19 @@ mvnw.cmd clean test -P java23
 
 Project structure
 
-src/main/java — application code. Entrypoint: uk.ac.cps5001.perds.app.Main.
+src/main/java — application code. Entrypoint: io.github.surj1010101.perds.Application.
 
-src/test/java — JUnit 5 tests, named like somethingtest.java.
+src/test/java — JUnit 5 tests, named like SomethingTest.java.
 
-Adding depenencies
+Coordinates
 
-Add a dependency in the POM inside <dependencies>.
+Group ID: io.github.surj1010101
+Artifact ID: perds
+Version: 0.1.0
 
 Distribution / Sending to another computer
 
-To share this project so it builds anywhere (Windows/Mac/Linux):
+To share this project so it builds anywhere (Windows and other os):
 1. Ensure the Maven Wrapper files are included:
    - mvnw (Unix shell script)
    - mvnw.cmd (Windows batch script)
@@ -51,5 +53,4 @@ To share this project so it builds anywhere (Windows/Mac/Linux):
    - Windows:  mvnw.cmd clean package
    - Unix/macOS: ./mvnw clean package
 4. Run the app:
-   - java -jar target/perds-1.0.0-shaded.jar
-
+   - java -jar target/perds-0.1.0.jar

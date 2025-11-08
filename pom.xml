@@ -3,9 +3,9 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>uk.ac.cps5001</groupId>
+  <groupId>io.github.surj1010101</groupId>
   <artifactId>perds</artifactId>
-  <version>1.0.0</version>
+  <version>0.1.0</version>
   <name>PERDS – Predictive Emergency Response Dispatch System</name>
   <description>CPS5001 Assessment 2: Java-based PERDS with routing, allocation, prediction.</description>
   <url>https://example.local/perds</url>
@@ -51,7 +51,7 @@
           <archive>
             <manifest>
               <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
-              <mainClass>uk.ac.cps5001.perds.app.Main</mainClass>
+              <mainClass>io.github.surj1010101.perds.Application</mainClass>
             </manifest>
           </archive>
         </configuration>
