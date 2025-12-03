@@ -10,7 +10,7 @@ import java.util.Objects;
         private final double longitude;
 
         public Location(String id, String name, NodeType type, double latitude, double longitude) {
-            this,id = Objects.requireNonNull(id, "id");
+            this.id = Objects.requireNonNull(id, "id");
             this.name = Objects.requireNonNull(name, "name");
             this.type = Objects.requireNonNull(type, "type");
             this.latitude = latitude;
@@ -33,7 +33,7 @@ import java.util.Objects;
             return longitude;
         }
 
-        @overide public boolean equals(Object o) {
+                @Override public boolean equals(Object o) {
             if (this == o) return true;
             if (!(o instanceof Location that)) return false;
             return id.equals(that.id);
