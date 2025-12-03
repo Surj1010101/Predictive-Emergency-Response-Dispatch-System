@@ -11,4 +11,7 @@ public record Edge<N>(N to, Weights weights) {
         Objects.requireNonNull(weights, "weights");
     }
 
+    public Weights weight() {
+        return weights;
+    }
 }
