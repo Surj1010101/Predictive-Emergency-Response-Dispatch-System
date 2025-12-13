@@ -1,5 +1,8 @@
 PERDS — Predictive Emergency Response Dispatch System
-
+git status
+git add <files>
+git commit -m "<short message>"
+git push
 How I build and run it (Maven Wrapper)
 
 I use the Maven Wrapper, so no local Maven install needed.
