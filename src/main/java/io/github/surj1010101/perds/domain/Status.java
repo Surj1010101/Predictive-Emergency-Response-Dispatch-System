@@ -4,7 +4,7 @@ public enum Status {
     NEW,
     ACTIVE,
     RESOLVED,
-    UNAVAILABLE
-
+    UNAVAILABLE,
+    AVAILABLE,
+    BUSY
 }
-
