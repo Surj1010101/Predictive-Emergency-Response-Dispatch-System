@@ -1,5 +1,47 @@
 package io.github.surj1010101.perds.simulation;
 
-public class RouteUpdated {
-}
+import io.github.surj1010101.perds.domain.Location;
+import io.github.surj1010101.perds.graph.Weights;
 
+import java.time.Instant;
+import java.util.Objects;
+
+public final class RouteUpdated extends Event {
+    private final Location from;
+    private final Location to;
+    private final Weights oldWeight;
+    private final Weights newWeight;
+
+    public RouteUpdated(Instant timestamp, Location from, Location to,
+                       Weights oldWeight, Weights newWeight) {
+        super(timestamp);
+        this.from = Objects.requireNonNull(from, "from");
+        this.to = Objects.requireNonNull(to, "to");
+        this.oldWeight = oldWeight; // may be null if edge didn't exist
+        this.newWeight = Objects.requireNonNull(newWeight, "newWeight");
+    }
+
+    public Location from() {
+        return from;
+    }
+
+    public Location to() {
+        return to;
+    }
+
+    public Weights oldWeight() {
+        return oldWeight;
+    }
+
+    public Weights newWeight() {
+        return newWeight;
+    }
+
+    @Override
+    public String toString() {
+        return "RouteUpdated{from=%s, to=%s, oldTime=%.1f, newTime=%.1f, at=%s}".formatted(
+                from.name(), to.name(),
+                oldWeight != null ? oldWeight.travelTime() : 0.0,
+                newWeight.travelTime(), timestamp());
+    }
+}
