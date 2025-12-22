@@ -6,9 +6,9 @@ import java.time.Instant;
 import java.util.Objects;
 
 /**
- * Event fired when a new incident is reported. Triggers initial dispatch.
+ * Event fired when a new incident is reported.Triggers dispatch.
  */
-public final class IncidentReported extends Event {
+public final class IncidentReported<N> extends Event<N> {
     private final Incident incident;
 
     public IncidentReported(Instant timestamp, Incident incident) {
@@ -21,8 +21,15 @@ public final class IncidentReported extends Event {
     }
 
     @Override
+    public void apply(SimulationContext<N> ctx, EventLoop<N> loop) {
+        // 1.dispatch available units
+        // 2.If no units available,queue for later
+        // 3.Update forecaster with incident region
+    }
+
+    @Override
     public String toString() {
         return "IncidentReported{id=%s, severity=%s, type=%s, at=%s}".formatted(
-                incident.id(), incident.severity(), incident.type(), timestamp());
+                incident.id(), incident.severity(), incident.type(), time());
     }
 }
