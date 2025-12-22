@@ -9,7 +9,7 @@ import java.util.Objects;
 /**
  *event fired when a unit done an incident and becomes available.
  */
-public final class UnitFreed extends Event {
+public final class UnitFreed<N> extends Event<N> {
     private final Unit unit;
     private final Incident completedIncident;
 
@@ -28,8 +28,15 @@ public final class UnitFreed extends Event {
     }
 
     @Override
+    public void apply(SimulationContext<N> ctx, EventLoop<N> loop) {
+        // 1.Mark unit as available
+        // 2.Try to reassign to pending incidents
+        // 3.Consider prepositioning if no pending incidents
+    }
+
+    @Override
     public String toString() {
         return "UnitFreed{unit=%s, incident=%s, at=%s}".formatted(
-                unit.id(), completedIncident.id(), timestamp());
+                unit.id(), completedIncident.id(), time());
     }
 }
