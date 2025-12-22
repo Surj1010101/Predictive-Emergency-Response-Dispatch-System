@@ -4,33 +4,23 @@ import java.time.Instant;
 import java.util.Objects;
 
 /**
- *base class for all simulation events.events are ordered by timestamp.
+ *base event processed by the EventLoop in chronological order.
  */
-public abstract class Event implements Comparable<Event> {
-    private final Instant timestamp;
+public abstract class Event<N> implements Comparable<Event<N>> {
 
-    protected Event(Instant timestamp) {
-        this.timestamp = Objects.requireNonNull(timestamp, "timestamp");
+    private final Instant time;
+
+    protected Event(Instant time) {
+        this.time = Objects.requireNonNull(time, "time");
     }
 
-    public Instant timestamp() {
-        return timestamp;
-    }
+    public Instant time() { return time; }
+
+    /** Apply the event to the simulation state. */
+    public abstract void apply(SimulationContext<N> ctx, EventLoop<N> loop);
 
     @Override
-    public int compareTo(Event other) {
-        return this.timestamp.compareTo(other.timestamp);
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Event event)) return false;
-        return timestamp.equals(event.timestamp);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(timestamp);
+    public int compareTo(Event<N> other) {
+        return this.time.compareTo(other.time);
     }
 }
