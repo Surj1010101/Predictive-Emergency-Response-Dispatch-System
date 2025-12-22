@@ -6,7 +6,7 @@ import io.github.surj1010101.perds.graph.Weights;
 import java.time.Instant;
 import java.util.Objects;
 
-public final class RouteUpdated extends Event {
+public final class RouteUpdated<N> extends Event<N> {
     private final Location from;
     private final Location to;
     private final Weights oldWeight;
@@ -38,10 +38,17 @@ public final class RouteUpdated extends Event {
     }
 
     @Override
+    public void apply(SimulationContext<N> ctx, EventLoop<N> loop) {
+        // 1.Update graph edge weights
+        // 2.Bump graph version to caches
+        // 3.Recalculate routes for active dispatches
+    }
+
+    @Override
     public String toString() {
         return "RouteUpdated{from=%s, to=%s, oldTime=%.1f, newTime=%.1f, at=%s}".formatted(
                 from.name(), to.name(),
                 oldWeight != null ? oldWeight.travelTime() : 0.0,
-                newWeight.travelTime(), timestamp());
+                newWeight.travelTime(), time());
     }
 }
