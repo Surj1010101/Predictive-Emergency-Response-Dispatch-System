@@ -21,8 +21,8 @@ import java.util.stream.Collectors;
  * -units based on priority
  */
 
-public class EventLoop {
-    private final PriorityQueue<Event> eventQueue;
+public class EventLoop<N> {
+    private final PriorityQueue<Event<N>> eventQueue;
     private final DispatchService dispatcher;
     private final Graph<Location> graph;
     private final List<Unit> allUnits;
@@ -43,7 +43,7 @@ public class EventLoop {
     /**
      * Add an event to the queue.
      */
-    public void scheduleEvent(Event event) {
+    public void scheduleEvent(Event<N> event) {
         eventQueue.add(Objects.requireNonNull(event, "event"));
     }
 
@@ -52,8 +52,8 @@ public class EventLoop {
      */
     public void run() {
         while (!eventQueue.isEmpty()) {
-            Event event = eventQueue.poll();
-            currentTime = event.timestamp();
+            Event<N> event = eventQueue.poll();
+            currentTime = event.time();
             processEvent(event);
         }
     }
@@ -63,13 +63,13 @@ public class EventLoop {
      */
     public void step(int count) {
         for (int i = 0; i < count && !eventQueue.isEmpty(); i++) {
-            Event event = eventQueue.poll();
-            currentTime = event.timestamp();
+            Event<N> event = eventQueue.poll();
+            currentTime = event.time();
             processEvent(event);
         }
     }
 
-    private void processEvent(Event event) {
+    private void processEvent(Event<N> event) {
         if (event instanceof IncidentReported reported) {
             handleIncidentReported(reported);
         } else if (event instanceof UnitFreed freed) {
