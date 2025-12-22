@@ -68,3 +68,37 @@ public final class PrePositioner<N> {
         List<RelocationPlan<N>> plans = new ArrayList<>();
         for (Unit u : units) {
             if (!idleUnitsFilter.test(u)) continue;
+
+            N unitNode = nodeIndex.get(u.currentLocation());
+            if (unitNode == null) continue;
+
+            N bestHotspot = null;
+            double bestEta = Double.POSITIVE_INFINITY;
+
+            for (N h : hotspotNodes) {
+                if (assigned.get(h) >= desiredUnitsPerHotspot) continue;
+                double eta = cache.get(h).distanceTo(unitNode);// Note:right now this maps hotspot -> unit.
+                //We actually need unit -> hotspot.
+                //options:
+                        //-Store the reverse edges, or
+                        //-runs the shortestpath search starting from the unit often cheaper if K is small or
+                        //-model the roads as two-way add edges in both directions.
+                        //-but for now we know the road network has edges in both directions.
+
+                if (eta < bestEta) {
+                    bestEta = eta;
+                    bestHotspot = h;
+                }
+            }
+
+            if (bestHotspot != null && bestEta < Double.POSITIVE_INFINITY) {
+                assigned.put(bestHotspot, assigned.get(bestHotspot) + 1);
+                //reconstruct path using the cached SSSP
+                List<N> route = cache.get(bestHotspot).pathTo(unitNode);
+                plans.add(new RelocationPlan<>(u, bestHotspot, route, bestEta));
+            }
+        }
+
+        return plans;
+    }
+}
