@@ -39,18 +39,18 @@ public final class RouteUpdated<N> extends Event<N> {
 
     @Override
     public void apply(SimulationContext<N> ctx, EventLoop<N> loop) {
-        // Dynamic adaptation to environmental changes
-        // 1. Bump graph version to invalidate cached routes
+        //Dynamic adaptation to environmental changes
+        //1.Bump graph version to invalidate cached routes
         ctx.bumpGraphVersion();
 
-        // 2. Note: EventLoop.processEvent() calls handleRouteUpdated()
-        //    which updates graph weights, recalculates affected dispatches,
-        //    and reassigns pending incidents with new routes
+        //2.eventLoop.processEvent() calls handleRouteUpdated()
+        //which updates graph weights, recalculates affected dispatches,
+        //and reassigns pending incidents with new routes
 
-        // This demonstrates dynamic adaptation to:
-        // - Traffic congestion (increased travel time)
-        // - Road closures (infinite weight or removed edge)
-        // - Improved conditions (decreased travel time)
+        //this demonstrates dynamic adaptation to:
+        //-traffic congestion (increased travel time)
+        //-road closures (infinite weight or removed edge)
+        //-improved conditions (decreased travel time
     }
 
     @Override
