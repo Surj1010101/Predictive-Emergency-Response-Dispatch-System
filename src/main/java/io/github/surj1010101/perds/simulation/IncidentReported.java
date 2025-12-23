@@ -22,9 +22,11 @@ public final class IncidentReported<N> extends Event<N> {
 
     @Override
     public void apply(SimulationContext<N> ctx, EventLoop<N> loop) {
-        // 1.dispatch available units
-        // 2.If no units available,queue for later
-        // 3.Update forecaster with incident region
+        // Update forecaster with incident region for demand prediction
+        ctx.forecaster().observeIncident(incident.location());
+
+        //eventLoop.processEvent() calls handleIncidentReported()
+        // which performs the actual dispatch logic
     }
 
     @Override

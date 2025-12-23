@@ -29,9 +29,14 @@ public final class UnitFreed<N> extends Event<N> {
 
     @Override
     public void apply(SimulationContext<N> ctx, EventLoop<N> loop) {
-        // 1.Mark unit as available
-        // 2.Try to reassign to pending incidents
-        // 3.Consider prepositioning if no pending incidents
+        // Resource management: Unit lifecycle
+        // Note: EventLoop.processEvent() calls handleUnitFreed()
+        // which marks unit as available and triggers reassignment
+
+        // Future enhancement: Could trigger pre-positioning here
+        // if (loop.pendingIncidentCount() == 0) {
+        //     PrePositioner could move idle units toward predicted hotspots
+        // }
     }
 
     @Override
