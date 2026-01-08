@@ -5,6 +5,29 @@ git commit -m "<short message>"
 git push
 How I build and run it (Maven Wrapper)
 
+
+
+
+
+
+to run this project type the following cmds in the terminal
+1)Navigate to the project folder:
+cd E:\Predictive-Emergency-Response-Dispatch-System-main
+2)mvnw.cmd clean test
+3)mvnw.cmd package
+4)java -jar target\perds-0.1.0.jar
+to run all in one run this
+mvnw.cmd clean package && java -jar target\perds-0.1.0.jar
+orrr add cd to whateve file storage u saved at 
+cd "E:\Predictive-Emergency-Response-Dispatch-System-main" ; .\mvnw.cmd clean package ; java -jar target\perds-0.1.0.jar
+
+mvnw.cmd clean test -P java22    # Test with Java 22
+mvnw.cmd clean test -P java23    # Test with Java 23
+
+
+
+
+
 I use the Maven Wrapper, so no local Maven install needed.
 
 Prereqs
@@ -20,6 +43,9 @@ java -jar target\perds-0.1.0.jar
 The runnable JAR ends up at: target/perds-0.1.0.jar.
 
 Switching Java release
+
+
+
 
 I use Maven profiles to change the --release without editing the POM:
 
@@ -57,3 +83,9 @@ To share this project so it builds anywhere (Windows and other os):
    - Unix/macOS: ./mvnw clean package
 4. Run the app:
    - java -jar target/perds-0.1.0.jar
+
+
+to run claims
+cd "C:\Users\suraj\OneDrive - St Marys University\Predictive-Emergency-Response-Dispatch-System"
+.\mvnw.cmd compile -q
+java -cp target\classes io.github.surj1010101.perds.demo.Section61Verification
