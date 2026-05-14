@@ -86,6 +86,3 @@ To share this project so it builds anywhere (Windows and other os):
 
 
 to run claims
-cd "C:\Users\suraj\OneDrive - St Marys University\Predictive-Emergency-Response-Dispatch-System"
-.\mvnw.cmd compile -q
-java -cp target\classes io.github.surj1010101.perds.demo.Section61Verification
