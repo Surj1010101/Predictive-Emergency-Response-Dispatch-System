@@ -70,7 +70,6 @@ To share this project so it builds anywhere (Windows and other os):
 1. Ensure the Maven Wrapper files are included:
    - mvnw (Unix shell script)
    - mvnw.cmd (Windows batch script)
-   - .mvn/wrapper/maven-wrapper.jar
    - .mvn/wrapper/maven-wrapper.properties
 2. Zip up the project directory, including:
    - pom.xml
