@@ -1,88 +1,40 @@
-PERDS — Predictive Emergency Response Dispatch System
-git status
-git add <files>
-git commit -m "<short message>"
-git push
-How I build and run it (Maven Wrapper)
+# PERDS: Predictive Emergency Response Dispatch System
 
+A Java 21 engine for dispatching emergency units. The road network is a weighted graph whose travel times can change during a run. Units are routed with Dijkstra and A*, incident hotspots are forecast with an exponentially weighted moving average so units can be moved into position early, and a multi-criteria allocator assigns units inside an event-driven simulation loop.
 
+## What's inside
 
+| Package | What it does |
+| --- | --- |
+| `graph` | Weighted graph with live edge updates (`MutableWeightedGraph`) |
+| `algorithms` | Dijkstra, A*, single-source shortest paths and a route cache |
+| `prediction` | EWMA hotspot forecaster and the pre-positioner that plans unit moves |
+| `allocation` | Multi-criteria allocator and type matching between units and incidents |
+| `simulation` | Event loop with incident, route-update and unit-freed events |
+| `domain`, `io`, `store` | Core types, the CLI and scenario loading, and an in-memory registry |
 
+## Build and run
 
+You need JDK 21 or newer. The Maven Wrapper is included, so you don't need Maven installed.
 
-to run this project type the following cmds in the terminal
-1)Navigate to the project folder:
-cd E:\Predictive-Emergency-Response-Dispatch-System-main
-2)mvnw.cmd clean test
-3)mvnw.cmd package
-4)java -jar target\perds-0.1.0.jar
-to run all in one run this
-mvnw.cmd clean package && java -jar target\perds-0.1.0.jar
-orrr add cd to whateve file storage u saved at 
-cd "E:\Predictive-Emergency-Response-Dispatch-System-main" ; .\mvnw.cmd clean package ; java -jar target\perds-0.1.0.jar
+Windows:
 
-mvnw.cmd clean test -P java22    # Test with Java 22
-mvnw.cmd clean test -P java23    # Test with Java 23
-
-
-
-
-
-I use the Maven Wrapper, so no local Maven install needed.
-
-Prereqs
-
-JDK 21+ (Java 24 EA works; target is Java 21)
-
-Commands (Windows CMD)
-
-mvnw.cmd clean test
-mvnw.cmd package
+```
+mvnw.cmd clean package
 java -jar target\perds-0.1.0.jar
+```
 
-The runnable JAR ends up at: target/perds-0.1.0.jar.
+macOS or Linux:
 
-Switching Java release
+```
+./mvnw clean package
+java -jar target/perds-0.1.0.jar
+```
 
+To run only the tests (JUnit 5), use `mvnw.cmd clean test` or `./mvnw clean test`. To build against a newer Java release without editing the POM, add a profile: `-P java22` or `-P java23`.
 
+Coordinates: `io.github.surj1010101:perds:0.1.0`. Entry point: `io.github.surj1010101.perds.Application`.
 
+## Status
 
-I use Maven profiles to change the --release without editing the POM:
-
-mvnw.cmd clean test -P java22
-mvnw.cmd clean test -P java23
-
-Project structure
-
-src/main/java — application code. Entrypoint: io.github.surj1010101.perds.Application.
-
-src/test/java — JUnit 5 tests, named like SomethingTest.java.
-
-Coordinates
-
-Group ID: io.github.surj1010101
-Artifact ID: perds
-Version: 0.1.0
-
-Distribution / Sending to another computer
-
-To share this project so it builds anywhere (Windows and other os):
-1. Ensure the Maven Wrapper files are included:
-   - mvnw (Unix shell script)
-   - mvnw.cmd (Windows batch script)
-   - .mvn/wrapper/maven-wrapper.jar
-   - .mvn/wrapper/maven-wrapper.properties
-2. Zip up the project directory, including:
-   - pom.xml
-   - mvnw, mvnw.cmd
-   - .mvn/ wrapper contents
-   - src/ directory
-   - README.md
-3. On the other machine (with JDK 21+ installed and java on PATH):
-   - Windows:  mvnw.cmd clean package
-   - Unix/macOS: ./mvnw clean package
-4. Run the app:
-   - java -jar target/perds-0.1.0.jar
-
-
-to run claims
+Routing, forecasting, allocation and the event loop are in place. The metrics report (`metrics/RunReport`) is still to do.
